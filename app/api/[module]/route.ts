@@ -12,6 +12,12 @@ export async function POST(req: Request, { params }: { params: { module: string 
   const def = MODULES[params.module as ModuleId];
   if (!def) return NextResponse.json({ error: "Unknown module." }, { status: 404 });
 
+  // The key comes from the visitor's browser, is used for this one request, and is never stored or logged.
+  const key = (req.headers.get("x-gemini-key") ?? "").trim();
+  if (!key || key.length > 200) {
+    return NextResponse.json({ error: "Add your Gemini API key on the API key page first." }, { status: 401 });
+  }
+
   const client = (req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
   if (!allow(client)) {
     return NextResponse.json({ error: "Too many requests. Wait a few minutes and try again." }, { status: 429 });
@@ -39,7 +45,7 @@ export async function POST(req: Request, { params }: { params: { module: string 
   }
 
   try {
-    const text = await complete(SYSTEM, buildPrompt(def.id, values), MAX_TOKENS[def.id]);
+    const text = await complete(key, SYSTEM, buildPrompt(def.id, values), MAX_TOKENS[def.id]);
     return NextResponse.json({ text });
   } catch (e) {
     const msg = e instanceof Error ? e.message : "Something went wrong. Try again.";

@@ -9,6 +9,7 @@ const links = [
   { href: "/dashboard/generate", label: "Generate paper" },
   { href: "/dashboard/outline", label: "Draft outline" },
   { href: "/dashboard/literature", label: "Literature review" },
+  { href: "/dashboard/settings", label: "API key" },
 ];
 
 export default function Shell({ children }: { children: React.ReactNode }) {

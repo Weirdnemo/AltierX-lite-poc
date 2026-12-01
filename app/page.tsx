@@ -16,7 +16,7 @@ export default function Landing() {
             and a literature review. Fill in a short form and read the result beside it.
           </p>
           <Link className="btn" href="/dashboard">Get started</Link>
-          <p className="hero-note">No sign-in. Every draft needs checking against your real sources before you use it.</p>
+          <p className="hero-note">No sign-in. Bring your own free Gemini key. Every draft needs checking against your real sources before you use it.</p>
         </div>
 
         <div className="sheet sample" aria-label="Sample outline">

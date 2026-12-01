@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { MODULES, MODULE_IDS } from "@/lib/modules";
-
-export const dynamic = "force-dynamic";
+import KeyStatus from "@/components/KeyStatus";
 
 export default function Overview() {
-  const ready = Boolean(process.env.GEMINI_API_KEY);
   return (
     <>
       <h1 className="page-title">What do you want to draft?</h1>
@@ -19,10 +17,7 @@ export default function Overview() {
           </li>
         ))}
       </ul>
-      <p className={ready ? "status" : "status bad"}>
-        <b>Drafting engine: {ready ? "operational" : "not configured"}.</b>{" "}
-        {ready ? "The server can reach the language model." : "Set GEMINI_API_KEY in the server environment."}
-      </p>
+      <KeyStatus />
     </>
   );
 }
